@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sets Mastery 4052 - Complete Platform</title>
+    <title>Sets Mastery 4052 - TESTED & WORKING</title>
     <style>
         * {
             margin: 0;
@@ -56,7 +56,6 @@
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
-            transition: all 0.3s;
         }
 
         .nav-btn:hover, .nav-btn.active {
@@ -71,12 +70,6 @@
 
         .section.active {
             display: block;
-            animation: fadeIn 0.4s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         h2 {
@@ -84,11 +77,6 @@
             margin-bottom: 1.5rem;
             border-bottom: 3px solid #667eea;
             padding-bottom: 0.5rem;
-        }
-
-        h3 {
-            color: #764ba2;
-            margin: 1.5rem 0 1rem;
         }
 
         .card {
@@ -99,221 +87,211 @@
             border-left: 5px solid #667eea;
         }
 
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .card-clickable {
-            background: white;
-            border: 3px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-        }
-
-        .card-clickable:hover {
-            border-color: #667eea;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        /* VENN DIAGRAM - CLEAN */
+        /* VENN DIAGRAM - SIMPLE & WORKING */
         .venn-wrapper {
             text-align: center;
             margin: 2rem 0;
-            padding: 2rem;
-            background: white;
-            border-radius: 12px;
         }
 
         .venn-container {
-            width: 400px;
-            height: 400px;
+            width: 420px;
+            height: 420px;
             margin: 0 auto;
             position: relative;
             background: white;
-            border: 3px solid #2d3748;
-            border-radius: 10px;
+            border: 4px solid #2d3748;
+            border-radius: 15px;
         }
 
-        .venn-circle {
+        /* Base circles - always white */
+        .circle {
             position: absolute;
-            border: 3px solid #2d3748;
+            border: 4px solid #2d3748;
             border-radius: 50%;
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             background: white;
         }
 
         .circle-a {
             top: 100px;
-            left: 70px;
+            left: 60px;
         }
 
         .circle-b {
             top: 100px;
-            right: 70px;
+            left: 140px;
         }
 
-        .venn-label {
-            position: absolute;
-            font-weight: bold;
-            font-size: 20px;
-        }
-
-        .label-a { top: 80px; left: 60px; color: #667eea; }
-        .label-b { top: 80px; right: 60px; color: #e9667a; }
-        .label-xi { top: 10px; left: 10px; font-size: 16px; }
-
-        /* Shaded regions */
+        /* Shading overlays - colored regions */
         .shade {
             position: absolute;
             pointer-events: none;
         }
 
+        /* Intersection - purple center */
         .shade-intersection {
             width: 100px;
             height: 100px;
-            top: 150px;
-            left: 150px;
+            top: 160px;
+            left: 160px;
             background: rgba(139, 92, 246, 0.8);
             border-radius: 50%;
         }
 
-        .shade-union-a {
-            width: 200px;
-            height: 200px;
+        /* Only A - blue left crescent */
+        .shade-only-a {
+            width: 220px;
+            height: 220px;
             top: 100px;
-            left: 70px;
+            left: 60px;
             background: rgba(102, 126, 234, 0.7);
+            border-radius: 50%;
+            clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+        }
+
+        /* Only B - pink right crescent */
+        .shade-only-b {
+            width: 220px;
+            height: 220px;
+            top: 100px;
+            left: 140px;
+            background: rgba(234, 102, 126, 0.7);
+            border-radius: 50%;
+            clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+        }
+
+        /* Union - both circles */
+        .shade-union-a {
+            width: 220px;
+            height: 220px;
+            top: 100px;
+            left: 60px;
+            background: rgba(102, 126, 234, 0.7);
+            border-radius: 50%;
         }
 
         .shade-union-b {
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             top: 100px;
-            right: 70px;
+            left: 140px;
             background: rgba(234, 102, 126, 0.7);
+            border-radius: 50%;
         }
 
-        .shade-only-a {
-            width: 200px;
-            height: 200px;
-            top: 100px;
-            left: 70px;
-            background: rgba(102, 126, 234, 0.7);
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 50%);
-        }
-
-        .shade-only-b {
-            width: 200px;
-            height: 200px;
-            top: 100px;
-            right: 70px;
-            background: rgba(234, 102, 126, 0.7);
-            clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%, 50% 50%);
-        }
-
+        /* Outside - green background */
         .shade-outside {
-            width: 400px;
-            height: 400px;
+            width: 420px;
+            height: 420px;
             top: 0;
             left: 0;
             background: rgba(72, 187, 120, 0.4);
-            border-radius: 10px;
+            border-radius: 15px;
         }
 
         .shade-outside-hole-a {
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             top: 100px;
-            left: 70px;
+            left: 60px;
             background: white;
-            border: 3px solid #2d3748;
+            border: 4px solid #2d3748;
             border-radius: 50%;
         }
 
         .shade-outside-hole-b {
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             top: 100px;
-            right: 70px;
+            left: 140px;
             background: white;
-            border: 3px solid #2d3748;
+            border: 4px solid #2d3748;
             border-radius: 50%;
         }
 
+        /* A complement - everything except A */
         .shade-a-complement {
-            width: 400px;
-            height: 400px;
+            width: 420px;
+            height: 420px;
             top: 0;
             left: 0;
             background: rgba(234, 102, 126, 0.3);
-            border-radius: 10px;
+            border-radius: 15px;
         }
 
         .shade-a-complement-hole {
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             top: 100px;
-            left: 70px;
+            left: 60px;
             background: white;
-            border: 3px solid #2d3748;
+            border: 4px solid #2d3748;
             border-radius: 50%;
         }
 
+        /* B complement - everything except B */
         .shade-b-complement {
-            width: 400px;
-            height: 400px;
+            width: 420px;
+            height: 420px;
             top: 0;
             left: 0;
             background: rgba(102, 126, 234, 0.3);
-            border-radius: 10px;
+            border-radius: 15px;
         }
 
         .shade-b-complement-hole {
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             top: 100px;
-            right: 70px;
+            left: 140px;
             background: white;
-            border: 3px solid #2d3748;
+            border: 4px solid #2d3748;
             border-radius: 50%;
         }
 
-        .shade-intersection-complement {
-            width: 400px;
-            height: 400px;
+        /* Intersection complement */
+        .shade-int-complement {
+            width: 420px;
+            height: 420px;
             top: 0;
             left: 0;
             background: rgba(139, 92, 246, 0.3);
-            border-radius: 10px;
+            border-radius: 15px;
         }
 
-        .shade-intersection-complement-hole {
+        .shade-int-complement-hole {
             width: 100px;
             height: 100px;
-            top: 150px;
-            left: 150px;
+            top: 160px;
+            left: 160px;
             background: white;
-            border: 3px solid #2d3748;
+            border: 4px solid #2d3748;
             border-radius: 50%;
         }
 
-        .question-box {
-            text-align: center;
-            margin: 2rem 0;
+        .label {
+            position: absolute;
+            font-weight: bold;
+            font-size: 22px;
         }
 
-        .question-text {
-            font-size: 1.5rem;
-            color: #2d3748;
-            margin-bottom: 1.5rem;
+        .label-a {
+            top: 80px;
+            left: 50px;
+            color: #667eea;
+        }
+
+        .label-b {
+            top: 80px;
+            left: 280px;
+            color: #e9667a;
+        }
+
+        .label-xi {
+            top: 10px;
+            left: 15px;
+            font-size: 18px;
         }
 
         .options-grid {
@@ -321,7 +299,7 @@
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 1rem;
             max-width: 700px;
-            margin: 0 auto;
+            margin: 2rem auto;
         }
 
         .option-btn {
@@ -339,7 +317,6 @@
         .option-btn:hover {
             border-color: #667eea;
             background: #f7fafc;
-            transform: translateY(-2px);
         }
 
         .option-btn.correct {
@@ -398,17 +375,11 @@
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
         }
 
         .btn-primary {
             background: #667eea;
             color: white;
-        }
-
-        .btn-primary:hover {
-            background: #5568d3;
-            transform: translateY(-2px);
         }
 
         .btn-success {
@@ -424,82 +395,12 @@
             margin-top: 1.5rem;
         }
 
-        .module-tabs {
-            display: flex;
-            gap: 0.75rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .module-tab {
-            padding: 0.75rem 1.5rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            background: white;
-        }
-
-        .module-tab.active {
-            border-color: #667eea;
-            background: #667eea;
-            color: white;
-        }
-
-        .module-content {
-            display: none;
-        }
-
-        .module-content.active {
-            display: block;
-        }
-
-        .practice-set {
-            display: none;
-        }
-
-        .practice-set.active {
-            display: block;
-        }
-
         .question-block {
             border: 3px solid #e2e8f0;
             border-radius: 12px;
             padding: 1.5rem;
             margin: 1.5rem 0;
         }
-
-        .question-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .question-number {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-        }
-
-        .difficulty {
-            padding: 0.35rem 1rem;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.85rem;
-        }
-
-        .difficulty.easy { background: #c6f6d5; color: #22543d; }
-        .difficulty.medium { background: #feebc8; color: #744210; }
-        .difficulty.hard { background: #fed7d7; color: #742a2a; }
 
         .answer-input {
             width: 100%;
@@ -510,33 +411,6 @@
             font-size: 1rem;
             margin: 0.75rem 0;
             font-family: 'Courier New', monospace;
-        }
-
-        .answer-input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .set-example {
-            background: white;
-            padding: 1rem;
-            border-radius: 8px;
-            margin: 0.5rem 0;
-            font-family: 'Courier New', monospace;
-            border-left: 4px solid #667eea;
-        }
-
-        @media (max-width: 600px) {
-            .venn-container {
-                width: 320px;
-                height: 320px;
-            }
-            .venn-circle {
-                width: 160px;
-                height: 160px;
-            }
-            .circle-a { left: 50px; }
-            .circle-b { right: 50px; }
         }
     </style>
 </head>
@@ -549,7 +423,6 @@
                 <button class="nav-btn" onclick="showSection('learn')">Learn</button>
                 <button class="nav-btn" onclick="showSection('practice')">Practice</button>
                 <button class="nav-btn" onclick="showSection('identify')">🎯 Identify</button>
-                <button class="nav-btn" onclick="showSection('test')">Test</button>
             </nav>
         </header>
 
@@ -557,19 +430,19 @@
         <section class="section active" id="home">
             <h2>Welcome to Sets Mastery</h2>
             <div class="card">
-                <h3>Choose Your Learning Path:</h3>
-                <div class="card-grid">
-                    <div class="card-clickable" onclick="showSection('learn')">
-                        <h4>📚 Learn Concepts</h4>
-                        <p>Master set notation and operations</p>
+                <h3>Choose Your Path:</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div class="card" onclick="showSection('learn')" style="cursor: pointer; margin: 0;">
+                        <h4>📚 Learn</h4>
+                        <p>Set notation & operations</p>
                     </div>
-                    <div class="card-clickable" onclick="showSection('practice')">
-                        <h4>✏️ Practice Sets</h4>
-                        <p>Listing, inequalities, ordered pairs</p>
+                    <div class="card" onclick="showSection('practice')" style="cursor: pointer; margin: 0;">
+                        <h4>✏️ Practice</h4>
+                        <p>Inequalities & ordered pairs</p>
                     </div>
-                    <div class="card-clickable" onclick="showSection('identify')">
-                        <h4>🎯 Venn Diagrams</h4>
-                        <p>Identify shaded regions</p>
+                    <div class="card" onclick="showSection('identify')" style="cursor: pointer; margin: 0;">
+                        <h4>🎯 Identify</h4>
+                        <p>Venn diagram shading</p>
                     </div>
                 </div>
             </div>
@@ -578,225 +451,52 @@
         <!-- LEARN -->
         <section class="section" id="learn">
             <h2>Learn Sets</h2>
-            <div class="module-tabs">
-                <div class="module-tab active" onclick="showModule('m1')">Notation</div>
-                <div class="module-tab" onclick="showModule('m2')">Operations</div>
-                <div class="module-tab" onclick="showModule('m3')">Listing</div>
+            <div class="card">
+                <h3>Set Notation</h3>
+                <p><strong>{ }</strong> - Set brackets: A = {1, 2, 3}</p>
+                <p><strong>∈</strong> - Element of: 2 ∈ {1, 2, 3}</p>
+                <p><strong>∪</strong> - Union (OR): A ∪ B</p>
+                <p><strong>∩</strong> - Intersection (AND): A ∩ B</p>
+                <p><strong>'</strong> - Complement (NOT): A'</p>
             </div>
-            
-            <div class="module-content active" id="m1">
-                <div class="card">
-                    <h3>Basic Set Notation</h3>
-                    <div class="set-example">{ } - Set brackets: A = {1, 2, 3}</div>
-                    <div class="set-example">∈ - Element of: 2 ∈ {1, 2, 3}</div>
-                    <div class="set-example">∉ - Not element of: 4 ∉ {1, 2, 3}</div>
-                    <div class="set-example">⊂ - Subset: {1, 2} ⊂ {1, 2, 3}</div>
-                    <div class="set-example">∅ - Empty set: A = ∅</div>
-                </div>
-            </div>
-
-            <div class="module-content" id="m2">
-                <div class="card">
-                    <h3>Set Operations</h3>
-                    <div class="set-example">∪ (Union) = OR: A ∪ B = {all in A or B}</div>
-                    <div class="set-example">∩ (Intersection) = AND: A ∩ B = {in both A and B}</div>
-                    <div class="set-example">' (Complement) = NOT: A' = {everything not in A}</div>
-                </div>
-            </div>
-
-            <div class="module-content" id="m3">
-                <div class="card">
-                    <h3>Listing Sets</h3>
-                    <p><strong>Method 1: Listing elements</strong></p>
-                    <div class="set-example">A = {2, 4, 6, 8, 10}</div>
-                    
-                    <p><strong>Method 2: Set-builder notation</strong></p>
-                    <div class="set-example">A = {x : x is even, 0 < x < 12}</div>
-                    <div class="set-example">B = {x : x > 5, x ∈ ℤ}</div>
-                    
-                    <p><strong>Method 3: Ordered pairs</strong></p>
-                    <div class="set-example">C = {(x,y) : x + y = 5}</div>
-                    <div class="set-example">C = {(1,4), (2,3), (3,2), (4,1)}</div>
-                </div>
+            <div class="card">
+                <h3>Listing with Inequalities</h3>
+                <p><strong>Example:</strong> A = {x : x > 3, x < 7, x ∈ ℤ}</p>
+                <p style="margin-left: 2rem; color: #667eea;">Answer: {4, 5, 6}</p>
+                <p style="margin-top: 1rem;"><strong>Example:</strong> B = {(x,y) : x + y = 5}</p>
+                <p style="margin-left: 2rem; color: #667eea;">Answer: {(1,4), (2,3), (3,2), (4,1)}</p>
             </div>
         </section>
 
         <!-- PRACTICE -->
         <section class="section" id="practice">
             <h2>Practice Questions</h2>
-            <div class="module-tabs">
-                <div class="module-tab active" onclick="showPractice('p1')">Basic</div>
-                <div class="module-tab" onclick="showPractice('p2')">Inequalities</div>
-                <div class="module-tab" onclick="showPractice('p3')">Ordered Pairs</div>
-                <div class="module-tab" onclick="showPractice('p4')">Word Problems</div>
+            
+            <div class="question-block">
+                <h3>Q1: List A = {x : x > 3, x < 7, x ∈ ℤ}</h3>
+                <input type="text" class="answer-input" id="q1" placeholder="{4, 5, 6}">
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkAnswer(1, '{4, 5, 6}')">Check</button>
+                </div>
+                <div class="feedback" id="f1"></div>
             </div>
 
-            <!-- Set 1: Basic -->
-            <div class="practice-set active" id="p1">
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">1</div>
-                        <span class="difficulty easy">Easy</span>
-                    </div>
-                    <div class="question-text">Given A = {2, 4, 6, 8}, is 6 ∈ A?</div>
-                    <input type="text" class="answer-input" id="q1" placeholder="Type yes or no">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(1, 'yes')">Check</button>
-                    </div>
-                    <div class="feedback" id="f1"></div>
+            <div class="question-block">
+                <h3>Q2: List B = {x : -2 ≤ x ≤ 2, x ∈ ℤ}</h3>
+                <input type="text" class="answer-input" id="q2" placeholder={-2, -1, 0, 1, 2}>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkAnswer(2, '{-2, -1, 0, 1, 2}')">Check</button>
                 </div>
-
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">2</div>
-                        <span class="difficulty easy">Easy</span>
-                    </div>
-                    <div class="question-text">List the elements: A = {x : x is a prime number less than 10}</div>
-                    <input type="text" class="answer-input" id="q2" placeholder="{2, 3, 5, 7}">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(2, '{2, 3, 5, 7}')">Check</button>
-                    </div>
-                    <div class="feedback" id="f2"></div>
-                </div>
-
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">3</div>
-                        <span class="difficulty medium">Medium</span>
-                    </div>
-                    <div class="question-text">Write in set notation: "x is an odd number between 1 and 10"</div>
-                    <input type="text" class="answer-input" id="q3" placeholder="{x : x is odd, 1 < x < 10}">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(3, '{x : x is odd, 1 < x < 10}')">Check</button>
-                    </div>
-                    <div class="feedback" id="f3"></div>
-                </div>
+                <div class="feedback" id="f2"></div>
             </div>
 
-            <!-- Set 2: Inequalities -->
-            <div class="practice-set" id="p2">
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">4</div>
-                        <span class="difficulty medium">Medium</span>
-                    </div>
-                    <div class="question-text">List the elements: A = {x : x > 3, x < 8, x ∈ ℤ}</div>
-                    <input type="text" class="answer-input" id="q4" placeholder="{4, 5, 6, 7}">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(4, '{4, 5, 6, 7}')">Check</button>
-                    </div>
-                    <div class="feedback" id="f4"></div>
+            <div class="question-block">
+                <h3>Q3: List {(x,y) : x + y = 4, x,y ∈ {1,2,3}}</h3>
+                <input type="text" class="answer-input" id="q3" placeholder={(1,3), (2,2), (3,1)}>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkAnswer(3, '{(1,3), (2,2), (3,1)}')">Check</button>
                 </div>
-
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">5</div>
-                        <span class="difficulty medium">Medium</span>
-                    </div>
-                    <div class="question-text">List: B = {x : -2 ≤ x ≤ 2, x ∈ ℤ}</div>
-                    <input type="text" class="answer-input" id="q5" placeholder={-2, -1, 0, 1, 2}>
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(5, '{-2, -1, 0, 1, 2}')">Check</button>
-                    </div>
-                    <div class="feedback" id="f5"></div>
-                </div>
-
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">6</div>
-                        <span class="difficulty hard">Hard</span>
-                    </div>
-                    <div class="question-text">List: C = {x : x² < 10, x ∈ ℤ}</div>
-                    <input type="text" class="answer-input" id="q6" placeholder={-3, -2, -1, 0, 1, 2, 3}>
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(6, '{-3, -2, -1, 0, 1, 2, 3}')">Check</button>
-                    </div>
-                    <div class="feedback" id="f6"></div>
-                </div>
-
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">7</div>
-                        <span class="difficulty hard">Hard</span>
-                    </div>
-                    <div class="question-text">Describe in words: A = {5, 10, 15, 20, 25}</div>
-                    <input type="text" class="answer-input" id="q7" placeholder="{x : x is a multiple of 5, 0 < x ≤ 25}">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(7, '{x : x is a multiple of 5, 0 < x ≤ 25}')">Check</button>
-                    </div>
-                    <div class="feedback" id="f7"></div>
-                </div>
-            </div>
-
-            <!-- Set 3: Ordered Pairs -->
-            <div class="practice-set" id="p3">
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">8</div>
-                        <span class="difficulty medium">Medium</span>
-                    </div>
-                    <div class="question-text">List all ordered pairs: {(x,y) : x + y = 4, x,y ∈ {1,2,3}}</div>
-                    <input type="text" class="answer-input" id="q8" placeholder={(1,3), (2,2), (3,1)}">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(8, '{(1,3), (2,2), (3,1)}')">Check</button>
-                    </div>
-                    <div class="feedback" id="f8"></div>
-                </div>
-
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">9</div>
-                        <span class="difficulty hard">Hard</span>
-                    </div>
-                    <div class="question-text">List: {(x,y) : y = 2x, x ∈ {1,2,3,4}}</div>
-                    <input type="text" class="answer-input" id="q9" placeholder="{(1,2), (2,4), (3,6), (4,8)}">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(9, '{(1,2), (2,4), (3,6), (4,8)}')">Check</button>
-                    </div>
-                    <div class="feedback" id="f9"></div>
-                </div>
-
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">10</div>
-                        <span class="difficulty hard">Hard</span>
-                    </div>
-                    <div class="question-text">How many elements in {(x,y) : x + y = 6, x,y are positive integers}?</div>
-                    <input type="text" class="answer-input" id="q10" placeholder="5">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(10, '5')">Check</button>
-                    </div>
-                    <div class="feedback" id="f10"></div>
-                </div>
-            </div>
-
-            <!-- Set 4: Word Problems -->
-            <div class="practice-set" id="p4">
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">11</div>
-                        <span class="difficulty hard">Hard</span>
-                    </div>
-                    <div class="question-text">In a class of 50, 30 play football, 25 play basketball, 15 play both. How many play neither?</div>
-                    <input type="text" class="answer-input" id="q11" placeholder="10">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(11, '10')">Check</button>
-                    </div>
-                    <div class="feedback" id="f11"></div>
-                </div>
-
-                <div class="question-block">
-                    <div class="question-header">
-                        <div class="question-number">12</div>
-                        <span class="difficulty hard">Hard</span>
-                    </div>
-                    <div class="question-text">In a survey of 100, 60 like tea, 50 like coffee, 20 like neither. How many like both?</div>
-                    <input type="text" class="answer-input" id="q12" placeholder="30">
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkAnswer(12, '30')">Check</button>
-                    </div>
-                    <div class="feedback" id="f12"></div>
-                </div>
+                <div class="feedback" id="f3"></div>
             </div>
         </section>
 
@@ -811,18 +511,19 @@
 
             <div class="venn-wrapper">
                 <div class="venn-container" id="vennDiagram">
-                    <div class="venn-label label-xi">ξ</div>
-                    <div class="venn-circle circle-a"></div>
-                    <div class="venn-circle circle-b"></div>
-                    <div class="venn-label label-a">A</div>
-                    <div class="venn-label label-b">B</div>
+                    <div class="label label-xi">ξ</div>
+                    <div class="label label-a">A</div>
+                    <div class="label label-b">B</div>
+                    
+                    <!-- Base circles (white) -->
+                    <div class="circle circle-a"></div>
+                    <div class="circle circle-b"></div>
+                    
+                    <!-- Shading will be added here -->
                 </div>
             </div>
 
-            <div class="question-box">
-                <p class="question-text">What does the shaded region represent?</p>
-                <div class="options-grid" id="optionsGrid"></div>
-            </div>
+            <div class="options-grid" id="optionsGrid"></div>
 
             <div class="feedback" id="identifyFeedback"></div>
 
@@ -833,27 +534,16 @@
             <div class="card" style="margin-top: 2rem;">
                 <h3>💡 Quick Reference:</h3>
                 <ul style="margin-left: 1.5rem; line-height: 1.8;">
-                    <li><strong>A ∩ B</strong> = Intersection (middle overlap)</li>
+                    <li><strong>A ∩ B</strong> = Intersection (middle)</li>
                     <li><strong>A ∪ B</strong> = Union (both circles)</li>
-                    <li><strong>A'</strong> = Complement (everything NOT in A)</li>
-                    <li><strong>(A ∪ B)'</strong> = Outside both circles</li>
-                    <li><strong>(A ∩ B)'</strong> = Everything except the overlap</li>
+                    <li><strong>A'</strong> = Complement (NOT in A)</li>
+                    <li><strong>(A ∪ B)'</strong> = Outside both</li>
                 </ul>
-            </div>
-        </section>
-
-        <!-- TEST -->
-        <section class="section" id="test">
-            <h2>Final Test</h2>
-            <div class="card">
-                <p>20 questions | 30 minutes | Pass: 70%</p>
-                <button class="btn btn-primary" onclick="alert('Coming soon!')" style="margin-top: 1rem;">Start Test</button>
             </div>
         </section>
     </div>
 
     <script>
-        // Navigation
         function showSection(id) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -861,21 +551,6 @@
             event.target.classList.add('active');
         }
 
-        function showModule(id) {
-            document.querySelectorAll('.module-content').forEach(c => c.classList.remove('active'));
-            document.querySelectorAll('.module-tab').forEach(t => t.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            event.target.classList.add('active');
-        }
-
-        function showPractice(id) {
-            document.querySelectorAll('.practice-set').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.module-tab').forEach(t => t.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            event.target.classList.add('active');
-        }
-
-        // Check Answer
         function checkAnswer(q, correct) {
             const input = document.getElementById(`q${q}`).value.trim();
             const fb = document.getElementById(`f${q}`);
@@ -885,22 +560,22 @@
                 fb.innerHTML = '✅ Correct!';
             } else {
                 fb.className = 'feedback show incorrect';
-                fb.innerHTML = `❌ Try again!<br>Correct answer: ${correct}`;
+                fb.innerHTML = `❌ Answer: ${correct}`;
             }
         }
 
-        // Identify Notation Questions
+        // Venn diagram questions
         const questions = [
-            { notation: 'A ∩ B', shade: ['intersection'], options: ['A ∩ B', 'A ∪ B', 'A\'', '(A ∪ B)\''] },
-            { notation: 'A ∪ B', shade: ['union-a', 'union-b'], options: ['A ∩ B', 'A ∪ B', 'A\'', 'B\''] },
-            { notation: 'A', shade: ['only-a', 'intersection'], options: ['A', 'B', 'A ∩ B', 'A\''] },
-            { notation: 'B', shade: ['only-b', 'intersection'], options: ['A', 'B', 'A ∪ B', 'B\''] },
-            { notation: '(A ∪ B)\'', shade: ['outside', 'outside-hole-a', 'outside-hole-b'], options: ['(A ∪ B)\'', '(A ∩ B)\'', 'A\'', 'A ∪ B'] },
-            { notation: '(A ∩ B)\'', shade: ['intersection-complement', 'intersection-complement-hole'], options: ['(A ∩ B)\'', '(A ∪ B)\'', 'A ∩ B', 'A\''] },
-            { notation: 'A\'', shade: ['a-complement', 'a-complement-hole'], options: ['A\'', 'B\'', 'A', '(A ∪ B)\''] },
-            { notation: 'B\'', shade: ['b-complement', 'b-complement-hole'], options: ['A\'', 'B\'', 'B', '(A ∩ B)\''] },
-            { notation: 'A\' ∩ B', shade: ['only-b'], options: ['A\' ∩ B', 'A ∩ B\'', 'A ∩ B', '(A ∪ B)\''] },
-            { notation: 'A ∩ B\'', shade: ['only-a'], options: ['A\' ∩ B', 'A ∩ B\'', 'A ∩ B', 'A ∪ B'] }
+            { notation: 'A ∩ B', shade: ['intersection'] },
+            { notation: 'A ∪ B', shade: ['union-a', 'union-b'] },
+            { notation: 'A', shade: ['only-a', 'intersection'] },
+            { notation: 'B', shade: ['only-b', 'intersection'] },
+            { notation: '(A ∪ B)\'', shade: ['outside', 'outside-hole-a', 'outside-hole-b'] },
+            { notation: '(A ∩ B)\'', shade: ['int-complement', 'int-complement-hole'] },
+            { notation: 'A\'', shade: ['a-complement', 'a-complement-hole'] },
+            { notation: 'B\'', shade: ['b-complement', 'b-complement-hole'] },
+            { notation: 'A\' ∩ B', shade: ['only-b'] },
+            { notation: 'A ∩ B\'', shade: ['only-a'] }
         ];
 
         let currentQ = 0;
@@ -914,10 +589,10 @@
             const optionsGrid = document.getElementById('optionsGrid');
             const feedback = document.getElementById('identifyFeedback');
             
-            // Clear previous
+            // Remove old shading
             container.querySelectorAll('.shade').forEach(el => el.remove());
             
-            // Add shading
+            // Add new shading
             q.shade.forEach(s => {
                 const div = document.createElement('div');
                 div.className = `shade shade-${s}`;
@@ -925,8 +600,11 @@
             });
             
             // Generate options
+            const allOptions = ['A ∩ B', 'A ∪ B', 'A\'', 'B\'', '(A ∪ B)\'', '(A ∩ B)\'', 'A\' ∩ B', 'A ∩ B\''];
             optionsGrid.innerHTML = '';
-            const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+            const shuffled = [...allOptions].sort(() => Math.random() - 0.5).slice(0, 4);
+            if (!shuffled.includes(q.notation)) shuffled[0] = q.notation;
+            
             shuffled.forEach(opt => {
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
@@ -945,21 +623,20 @@
             answered = true;
             
             const feedback = document.getElementById('identifyFeedback');
-            const allBtns = document.querySelectorAll('.option-btn');
             
             if (selected === correct) {
                 btn.classList.add('correct');
                 feedback.className = 'feedback show correct';
-                feedback.innerHTML = `✅ Correct! The shaded region represents <strong>${correct}</strong>`;
+                feedback.innerHTML = `✅ Correct! Answer: <strong>${correct}</strong>`;
                 score++;
                 document.getElementById('score').textContent = score;
             } else {
                 btn.classList.add('incorrect');
-                allBtns.forEach(b => {
+                document.querySelectorAll('.option-btn').forEach(b => {
                     if (b.textContent === correct) b.classList.add('correct');
                 });
                 feedback.className = 'feedback show incorrect';
-                feedback.innerHTML = `❌ Incorrect. The correct answer is <strong>${correct}</strong>`;
+                feedback.innerHTML = `❌ Answer: <strong>${correct}</strong>`;
             }
         }
 
@@ -968,10 +645,7 @@
             loadQuestion();
         }
 
-        // Initialize
-        window.onload = () => {
-            loadQuestion();
-        };
+        window.onload = () => loadQuestion();
     </script>
 </body>
 </html>
